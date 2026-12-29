@@ -1,0 +1,42 @@
+# Copy and edit. Keys are stored as SHA-256 digests: python -m llm_gateway.auth <raw-key>
+[gateway]
+db_path = "data/gateway.db"
+policy = "priority"          # priority | weighted | cheapest
+request_deadline_s = 10.0    # total time per request, all attempts included
+max_attempts = 3
+backoff_base_s = 0.05
+backoff_cap_s = 1.0
+cache_ttl_s = 60.0
+cache_max_entries = 1024
+default_max_tokens = 256
+
+[[providers]]
+name = "primary"
+kind = "openai"              # openai | ollama
+base_url = "http://127.0.0.1:8111"
+model = "fake-model"
+priority = 1
+weight = 3
+input_price_per_1k = 0.5
+output_price_per_1k = 1.5
+timeout_s = 2.0
+breaker_failures = 3
+breaker_reset_s = 10.0
+
+[[providers]]
+name = "backup"
+kind = "openai"
+base_url = "http://127.0.0.1:8112"
+model = "fake-model"
+priority = 2
+weight = 1
+input_price_per_1k = 0.2
+output_price_per_1k = 0.6
+timeout_s = 2.0
+
+[[api_keys]]
+name = "team-a"
+key_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+rate_per_s = 5.0
+burst = 10
+budget_usd = 5.00

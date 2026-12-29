@@ -1,0 +1,4 @@
+1. normal request      -> HTTP 200, served by backup
+2. streamed request    -> HTTP 200, served by backup, 9 SSE frames, ends with [DONE]: True
+3. 20 more requests    -> status counts {"200": 1, "402": 19} (402 = budget used up)
+4. primary breaker     -> 2.0 (0 closed, 1 half-open, 2 open)

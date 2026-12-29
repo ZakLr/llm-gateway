@@ -1,0 +1,119 @@
+{
+  "overhead": {
+    "direct": {
+      "requests": 300,
+      "success": 300,
+      "success_rate": 1.0,
+      "p50_ms": 1.92,
+      "p95_ms": 2.57
+    },
+    "gateway": {
+      "requests": 300,
+      "success": 300,
+      "success_rate": 1.0,
+      "p50_ms": 5.22,
+      "p95_ms": 7.31
+    },
+    "added_p50_ms": 3.3,
+    "added_p95_ms": 4.74,
+    "concurrency": 1,
+    "fault_profile": "none"
+  },
+  "flaky": {
+    "faults": {
+      "primary": [
+        "--error-rate",
+        "0.2"
+      ],
+      "backup": []
+    },
+    "requests": 200,
+    "concurrency": 8,
+    "provider_timeout_s": 1.0,
+    "without_gateway_success_rate": 0.835,
+    "with_gateway_success_rate": 1.0,
+    "direct": {
+      "requests": 200,
+      "success": 167,
+      "success_rate": 0.835,
+      "p50_ms": 15.91,
+      "p95_ms": 20.64
+    },
+    "gateway": {
+      "requests": 200,
+      "success": 200,
+      "success_rate": 1.0,
+      "p50_ms": 29.57,
+      "p95_ms": 74.21
+    }
+  },
+  "outage": {
+    "faults": {
+      "primary": [
+        "--outage"
+      ],
+      "backup": []
+    },
+    "requests": 200,
+    "concurrency": 8,
+    "provider_timeout_s": 1.0,
+    "without_gateway_success_rate": 0.0,
+    "with_gateway_success_rate": 1.0,
+    "direct": {
+      "requests": 200,
+      "success": 0,
+      "success_rate": 0.0,
+      "p50_ms": 16.59,
+      "p95_ms": 29.39
+    },
+    "gateway": {
+      "requests": 200,
+      "success": 200,
+      "success_rate": 1.0,
+      "p50_ms": 35.51,
+      "p95_ms": 44.06
+    }
+  },
+  "slow": {
+    "faults": {
+      "primary": [
+        "--slow-rate",
+        "0.2",
+        "--slow-ms",
+        "3000"
+      ],
+      "backup": []
+    },
+    "requests": 200,
+    "concurrency": 8,
+    "provider_timeout_s": 1.0,
+    "without_gateway_success_rate": 0.815,
+    "with_gateway_success_rate": 1.0,
+    "direct": {
+      "requests": 200,
+      "success": 163,
+      "success_rate": 0.815,
+      "p50_ms": 5.91,
+      "p95_ms": 1015.26
+    },
+    "gateway": {
+      "requests": 200,
+      "success": 200,
+      "success_rate": 1.0,
+      "p50_ms": 41.18,
+      "p95_ms": 49.93
+    }
+  },
+  "budget": {
+    "requests_sent": 200,
+    "parallel": 200,
+    "budget_usd": 2.0,
+    "served_200": 14,
+    "refused_402": 186,
+    "other_status": [],
+    "limit_micro": 2000000,
+    "spent_micro": 196000,
+    "reserved_micro_after": 0,
+    "spent_within_limit": true
+  }
+}
