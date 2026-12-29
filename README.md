@@ -1,23 +1,26 @@
-# llm-gateway
+<p align="center">
+  <img src="docs/images/banner.svg" alt="llm-gateway. An octopus operator moves plugs away from a broken provider">
+</p>
 
-**One API in front of your AI providers. It keeps answering when one of them fails.**
+<p align="center"><b>One API in front of your AI providers. It keeps answering when one of them fails.</b></p>
 
-[![ci](https://github.com/ZakLr/llm-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/ZakLr/llm-gateway/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e) [![MIT license](https://img.shields.io/badge/license-MIT-0f766e)](LICENSE)
+<p align="center"><a href="#try-it">Try it</a> &nbsp;·&nbsp; <a href="#how-it-works">How it works</a> &nbsp;·&nbsp; <a href="#does-it-work">Does it work?</a> &nbsp;·&nbsp; <a href="docs/design.md">Design notes</a></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg">
-  <img alt="In a full provider outage 0 of 200 requests succeed directly and 200 of 200 through the gateway" src="docs/images/overview-light.svg">
-</picture>
+<p align="center"><a href="https://github.com/ZakLr/llm-gateway/actions/workflows/ci.yml"><img src="https://github.com/ZakLr/llm-gateway/actions/workflows/ci.yml/badge.svg" alt="ci"></a> <img src="https://img.shields.io/badge/python-3.11%2B-0f766e" alt="Python 3.11+"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f766e" alt="MIT license"></a></p>
 
-Point your OpenAI client at the gateway and keep your code the same. The gateway takes care of:
+AI providers go down. They get slow, they hit limits, and your app goes down with them.
 
-- **Failover.** On a timeout, a rate limit or a server error, it tries the next provider. A provider that keeps failing is skipped until it recovers.
-- **Budgets.** Each API key has a spend limit. The money is reserved before the call, so parallel requests cannot go over it.
-- **Speed limits and caching.** Each key has its own rate limit and its own cache. Identical requests at the same time share one call.
-- **Streaming.** Works for normal and streamed answers.
-- **Monitoring.** Prometheus metrics and JSON logs. Prompts are never logged.
+Put this gateway in the middle and keep your OpenAI client as it is. When one provider stops answering, the next one takes the call.
 
-## Quickstart
+- **Failover.** Timeout, rate limit or server error? It tries the next provider, and skips the broken one until it recovers.
+- **Budgets that hold.** Money is set aside *before* each call, so even 200 requests at once can't overspend.
+- **No double work.** Same request twice at the same moment? One call, shared answer. Each key has its own cache.
+- **Streaming** works too.
+- **You can see inside.** Prometheus metrics and JSON logs, and your prompts are never logged.
+
+<img src="docs/images/demo.svg" alt="Animated terminal showing real output from the project, shortened">
+
+## Try it
 
 ```bash
 git clone https://github.com/ZakLr/llm-gateway && cd llm-gateway
@@ -35,19 +38,14 @@ LLM_GATEWAY_CONFIG=config/gateway.example.toml \
 
 ## How it works
 
-```mermaid
-flowchart LR
-    App[Client app] -->|Bearer key| GW[Gateway]
-    GW --> Auth[Key check and token bucket]
-    Auth --> Cache[Cache and single-flight, per key]
-    Cache --> Budget[Budget reservation in SQLite]
-    Budget --> Router[Routing, fallback, retries, deadline]
-    Router --> B1[Provider A, with breaker]
-    Router --> B2[Provider B, with breaker]
-    Router --> B3[Ollama, with breaker]
-```
+<img src="docs/images/how-it-works.svg" alt="Requests pass key check, cache and budget, then go to the first provider that works">
 
-## Results
+## Does it work?
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/results-dark.svg">
+  <img alt="In a full provider outage 0 of 200 requests succeed directly and 200 of 200 through the gateway" src="docs/images/results-light.svg">
+</picture>
 
 200 requests per test, with fake providers that fail on purpose.
 
@@ -59,7 +57,7 @@ flowchart LR
 
 The gateway adds 3.3 ms (median). With 200 parallel requests on one key, spending never went over the budget. [All benchmarks](docs/benchmarks.md)
 
-## Project structure
+## What's in the box
 
 ```text
 src/llm_gateway/      app, routing, providers, breaker, budget, cache, metrics
@@ -72,6 +70,10 @@ tests/                38 tests
 
 ## Good to know
 
-Built for one process: rate limits and breaker state are in memory. It was tested with simulated providers, not with real ones. [Design notes and limits](docs/design.md)
+Built for one process: rate limits and breaker state are in memory. It was tested with simulated providers, not with real ones. The full list is in the [design notes](docs/design.md).
 
-MIT license. Made by [Zakaria Lourghi](https://github.com/ZakLr).
+Found a bug? [Open an issue](https://github.com/ZakLr/llm-gateway/issues), I'd like to see it.
+
+---
+
+<p align="center">Made by <a href="https://github.com/ZakLr">Zakaria Lourghi</a> · MIT license</p>
